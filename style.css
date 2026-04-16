@@ -1,0 +1,125 @@
+/* ===== GLOBAL RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+/* ===== BODY BACKGROUND ===== */
+body {
+  background: radial-gradient(circle at top, #0a0f1f, #000);
+  color: white;
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* ===== CANVAS (GAME AREA) ===== */
+canvas {
+  display: block;
+  margin: 0 auto;
+  background: #050814;
+  box-shadow: 0 0 25px #00f0ff, 0 0 60px #ff00ff;
+  border: 2px solid rgba(0, 255, 255, 0.2);
+}
+
+/* ===== SCREENS (START / GAME OVER / LEADERBOARD) ===== */
+.screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  background: rgba(10, 15, 31, 0.6);
+  backdrop-filter: blur(12px);
+}
+
+/* Hide screens when not needed */
+.hidden {
+  display: none;
+}
+
+/* ===== BUTTON STYLE ===== */
+button {
+  padding: 12px 24px;
+  margin-top: 20px;
+  border: none;
+  cursor: pointer;
+
+  background: linear-gradient(90deg, #00f0ff, #ff00ff);
+  color: black;
+  font-weight: bold;
+
+  border-radius: 10px;
+  box-shadow: 0 0 15px #00f0ff;
+  transition: 0.2s ease-in-out;
+}
+
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px #ff00ff;
+}
+
+/* ===== GLITCH TEXT EFFECT ===== */
+.glitch {
+  font-size: 48px;
+  font-weight: bold;
+  position: relative;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+
+  animation: flicker 2s infinite;
+}
+
+/* fake glitch layers */
+.glitch::before,
+.glitch::after {
+  content: "CYBER SNAKE";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.glitch::before {
+  color: #00f0ff;
+  transform: translateX(-2px);
+  animation: glitch1 0.3s infinite;
+}
+
+.glitch::after {
+  color: #ff00ff;
+  transform: translateX(2px);
+  animation: glitch2 0.3s infinite;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes glitch1 {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-4px, -2px); }
+  60% { transform: translate(2px, 1px); }
+  80% { transform: translate(-1px, -1px); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes glitch2 {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(2px, -2px); }
+  40% { transform: translate(4px, 2px); }
+  60% { transform: translate(-2px, -1px); }
+  80% { transform: translate(1px, 1px); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
